@@ -3,6 +3,8 @@ import shutil
 import unicodedata
 
 final_dir = "Iraqi_Maqam_MP3_Clean"
+if os.path.exists(final_dir):
+    shutil.rmtree(final_dir)
 os.makedirs(final_dir, exist_ok=True)
 
 raw_dir = "downloads_raw"
@@ -26,7 +28,6 @@ for root, dirs, files in os.walk(raw_dir):
                 continue
             seen_sizes.add(size)
 
-            # Clean name from filename
             base_name = os.path.splitext(f)[0]
             eng = slugify(base_name)
             if not eng or len(eng) < 2:
@@ -34,8 +35,9 @@ for root, dirs, files in os.walk(raw_dir):
 
             new_name = f"{counter:03d}_{eng}.mp3"
             dest_path = os.path.join(final_dir, new_name)
-            if not os.path.exists(dest_path):
-                shutil.copyfile(src_path, dest_path)
+
+            with open(src_path, 'rb') as fsrc, open(dest_path, 'wb') as fdst:
+                shutil.copyfileobj(fsrc, fdst)
             counter += 1
 
 print(f"Cleaned and organized {counter - 1} unique MP3 files into '{final_dir}/'")
