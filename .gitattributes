@@ -1,5 +1,4 @@
 *.mp3 filter=lfs diff=lfs merge=lfs -text
-*.json filter=lfs diff=lfs merge=lfs -text
 maqams/**/* filter=lfs diff=lfs merge=lfs -text
 tracks/**/* filter=lfs diff=lfs merge=lfs -text
 downloads_mp3/**/* filter=lfs diff=lfs merge=lfs -text
